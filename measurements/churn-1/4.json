@@ -1,0 +1,1 @@
+{"label": 4, "port": 51836, "chunks": 256, "completion_time_ms": 4458.37, "sources": {"51832": 74, "51834": 32, "51835": 74, "51833": 76}, "duplicate_chunk_count": 0, "timeouts": 0, "signaling_bytes": 10894, "peak_bps": 0, "confirmed": [], "accepted": true, "mean_rtt_per_peer": {"51833": 0.333, "51834": 0.334, "51835": 0.364}}

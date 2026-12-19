@@ -1,0 +1,1 @@
+{"label": 4, "port": 54443, "chunks": 256, "completion_time_ms": 4388.7, "sources": {"54439": 128, "54442": 128}, "duplicate_chunk_count": 0, "timeouts": 0, "signaling_bytes": 11620, "peak_bps": 0, "confirmed": [], "accepted": true, "mean_rtt_per_peer": {"54442": 0.223, "54441": 108.916, "54440": 111.034}}

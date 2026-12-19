@@ -1,0 +1,1 @@
+{"label": 3, "port": 65357, "chunks": 256, "completion_time_ms": 4533.93, "sources": {"65354": 75, "65358": 74, "65355": 84, "65356": 23}, "duplicate_chunk_count": 0, "timeouts": 0, "signaling_bytes": 10594, "peak_bps": 0, "confirmed": [], "accepted": true, "mean_rtt_per_peer": {"65356": 0.337, "65355": 0.337, "65358": 0.404}}

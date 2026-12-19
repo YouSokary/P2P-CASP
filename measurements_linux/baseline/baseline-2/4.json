@@ -1,0 +1,1 @@
+{"label": 4, "port": 17004, "chunks": 256, "completion_time_ms": 4343.28, "sources": {"17000": 63, "17003": 67, "17002": 63, "17001": 63}, "duplicate_chunk_count": 0, "timeouts": 0, "signaling_bytes": 11618, "peak_bps": 0, "confirmed": [], "accepted": true, "mean_rtt_per_peer": {"17003": 0.218, "17001": 0.195, "17002": 0.224}}

@@ -1,0 +1,22 @@
+CASP/1 Phase 2 - network impairment command list
+Linux (sudo bash run_experiments.sh applies these inside an isolated network namespace on lo;
+experiments.py --native binds tracker 17000 and clients 1-4 to 17001-17004)
+
+Baseline (LAN):     no qdisc
+Moderate loss:      tc qdisc add dev lo root netem loss 5%
+Asymmetric delay (clients 1 and 2 = UDP source ports 17001 and 17002):
+    tc qdisc add dev lo root handle 1: prio bands 3 priomap 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    tc qdisc add dev lo parent 1:3 handle 30: netem delay 100ms 20ms
+    tc filter add dev lo parent 1: protocol ip prio 1 flower ip_proto udp src_port 17001 flowid 1:3
+    tc filter add dev lo parent 1: protocol ip prio 1 flower ip_proto udp src_port 17002 flowid 1:3
+Peer churn:         no qdisc; the harness hard-kills client 2 (SIGKILL) when 2.half appears (128/256 tiles)
+Inspect:            tc -s qdisc show dev lo
+Remove:             tc qdisc del dev lo root
+Capture:            tcpdump -U -i lo -w <scenario>.pcap 'udp portrange 17000-17004'
+
+Windows (no tc available): python experiments.py applies the same profiles in the send path
+  loss   each datagram is dropped before sendto with probability 0.05 (logged as DROP)
+  delay  datagrams of clients 1 and 2 are queued for uniform 80-120 ms (netem 100ms 20ms is uniform +-20 ms)
+  churn  client 2 is terminated with Process.kill() (TerminateProcess) at 128 tiles
+  capture python experiments.py --pcap  (dumpcap on \Device\NPF_Loopback, filter "udp and udp[8:2] == 0xca51")
+  manual alternative: Clumsy (https://jagt.github.io/clumsy/), filter "udp and loopback", Drop 5% or Lag 100 ms

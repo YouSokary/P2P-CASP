@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="360">
+<rect width="100%" height="100%" fill="#f5f8fa"/>
+<g font-family="Arial" fill="#15324a" font-size="16">
+<text x="26" y="38" font-size="22">Last peer to assemble the map · seconds</text>
+<text x="26" y="68">Range across runs with median marked in teal</text>
+<text x="26" y="115">Churn</text>
+<path d="M145 110 H655" stroke="#dae2e8" stroke-width="2"/>
+<path d="M560.5682746440004 110 H562.3941936196047" stroke="#476582" stroke-width="7"/>
+<circle cx="561.2973286234684" cy="110" r="7" fill="#008577"/>
+<text x="680" y="115">4.437 s</text>
+<text x="26" y="168">Delay</text>
+<path d="M145 163 H655" stroke="#dae2e8" stroke-width="2"/>
+<path d="M568.5681642565405 163 H571.3192405342754" stroke="#476582" stroke-width="7"/>
+<circle cx="569.6753504801854" cy="163" r="7" fill="#008577"/>
+<text x="680" y="168">4.526 s</text>
+<text x="26" y="221">Loss</text>
+<path d="M145 216 H655" stroke="#dae2e8" stroke-width="2"/>
+<path d="M608.942929683188 216 H655.0" stroke="#476582" stroke-width="7"/>
+<circle cx="612.8837620046363" cy="216" r="7" fill="#008577"/>
+<text x="680" y="221">4.987 s</text>
+<text x="26" y="274">Baseline</text>
+<path d="M145 269 H655" stroke="#dae2e8" stroke-width="2"/>
+<path d="M546.4760459211834 269 H552.5271001214262" stroke="#476582" stroke-width="7"/>
+<circle cx="548.5449828899438" cy="269" r="7" fill="#008577"/>
+<text x="680" y="274">4.301 s</text>
+<text x="145.0" y="325" text-anchor="middle">0</text>
+<text x="238.82934098686388" y="325" text-anchor="middle">1</text>
+<text x="332.65868197372777" y="325" text-anchor="middle">2</text>
+<text x="426.4880229605917" y="325" text-anchor="middle">3</text>
+<text x="520.3173639474555" y="325" text-anchor="middle">4</text>
+<text x="614.1467049343195" y="325" text-anchor="middle">5</text>
+</g></svg>

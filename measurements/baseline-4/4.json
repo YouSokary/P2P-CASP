@@ -1,0 +1,1 @@
+{"label": 4, "port": 55073, "chunks": 256, "completion_time_ms": 4379.19, "sources": {"55069": 64, "55072": 64, "55070": 73, "55071": 55}, "duplicate_chunk_count": 0, "timeouts": 0, "signaling_bytes": 11868, "peak_bps": 0, "confirmed": [], "accepted": true, "mean_rtt_per_peer": {"55072": 0.426, "55070": 0.384, "55071": 0.447}}

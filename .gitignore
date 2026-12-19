@@ -1,4 +1,34 @@
+# Python cache
 __pycache__/
 *.pyc
 *.pyo
-*.docx
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Testing cache
+.pytest_cache/
+
+# Generated experiment outputs
+*.bin
+*.done
+*.half
+*.log
+*.pcap
+*.pcapng
+
+# Temporary experiment directories
+/results/
+/runs/
+/linux-*/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env

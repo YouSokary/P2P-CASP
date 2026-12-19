@@ -1,0 +1,1 @@
+{"label": 2, "port": 49815, "chunks": 256, "completion_time_ms": 4561.88, "sources": {"49816": 146, "49817": 110}, "duplicate_chunk_count": 0, "timeouts": 0, "signaling_bytes": 12044, "peak_bps": 0, "confirmed": [], "accepted": true, "mean_rtt_per_peer": {"49817": 109.897, "49816": 106.702, "49814": 217.532}}

@@ -1,0 +1,1 @@
+{"label": 0, "port": 17000, "chunks": 0, "completion_time_ms": null, "sources": {}, "duplicate_chunk_count": 0, "timeouts": 0, "signaling_bytes": 432, "peak_bps": 49168, "confirmed": [1, 2, 3, 4], "accepted": false, "mean_rtt_per_peer": {"17004": 12.272, "17002": 53.155, "17003": 59.546, "17001": 53.149}}
