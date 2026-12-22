@@ -141,6 +141,8 @@ class Node:
             elif kind == PEER_HEARTBEAT and len(body) == 8:
                 self.send(addr, HEARTBEAT_ACK, body)
             return
+        if not self.label and addr not in self.links and self.ids.get(addr) == pid:
+            self.links[addr] = pid
         if self.links.get(addr) != pid:
             return
         self.seen[addr] = now
@@ -306,7 +308,7 @@ class Node:
             self.sock.close()
 
 
-def launch(sock, tracker, label, folder, scenario, seed, stop, ready, loss_rate=0.05):
-    Node(bind(port=sock), tracker, label, folder, scenario, seed, loss_rate=loss_rate).run(stop, ready)
+def launch(sock, tracker, label, folder, scenario, seed, stop, ready, loss_rate=0.05, duration=15):
+    Node(bind(port=sock), tracker, label, folder, scenario, seed, loss_rate=loss_rate).run(stop, ready, duration=duration)
 
 

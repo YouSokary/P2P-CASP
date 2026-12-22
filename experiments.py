@@ -61,7 +61,7 @@ def trace(folder):
             out.write(struct.pack("<IIII", ns//10**9, ns//1000%10**6, len(raw), len(raw))+raw)
 
 
-def trial(folder, case, seed, native, pcap=False, loss_rate=0.05, allow_high_loss=False):
+def trial(folder, case, seed, native, pcap=False, loss_rate=0.05, allow_high_loss=False, timeout=13.0):
     folder.mkdir(parents=True)
     cap = start_capture(folder/"network.pcap") if pcap else None
     socks = [bind(port=17000+i if native else 0) for i in range(5)]
@@ -74,12 +74,12 @@ def trial(folder, case, seed, native, pcap=False, loss_rate=0.05, allow_high_los
     try:
         for i, sock in enumerate(socks):
             job = ctx.Process(target=launch, args=(ports[i], ("127.0.0.1", ports[0]), i, folder,
-                              "native" if native else case, seed, stop, ready, loss_rate))
+                              "native" if native else case, seed, stop, ready, loss_rate, max(15.0, timeout + 2.0)))
             jobs.append(job)
             job.start()
             if i == 0 and not ready.wait(5):
                 raise RuntimeError("tracker startup")
-        deadline = time.monotonic()+13
+        deadline = time.monotonic()+timeout
         while time.monotonic() < deadline:
             if case == "churn" and not killed and (folder/"2.half").exists():
                 jobs[2].kill()
@@ -142,12 +142,13 @@ if __name__ == "__main__":
     ap.add_argument("--seed-start", type=int, default=1, help="starting trial seed (default 1)")
     ap.add_argument("--loss-rate", type=float, default=0.05, help="user-space loss probability on Windows (default 0.05)")
     ap.add_argument("--allow-high-loss", action="store_true", help="do not fail trial on duplicate count > 5 during stress sweeps")
+    ap.add_argument("--timeout", type=float, default=13.0, help="per-trial deadline in seconds (default 13)")
     args = ap.parse_args()
     rows = []
     for run in range(args.seed_start, args.seed_start + args.runs):
         for case in args.case:
             folder = args.out/f"{case}-{run}"
-            rows.extend(trial(folder, case, run, args.native, args.pcap, args.loss_rate, args.allow_high_loss))
+            rows.extend(trial(folder, case, run, args.native, args.pcap, args.loss_rate, args.allow_high_loss, args.timeout))
             save(args.out/"raw.csv", rows)
     sys.exit(int(not all(r["passed"] for r in rows)))
 

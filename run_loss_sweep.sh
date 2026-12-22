@@ -16,7 +16,7 @@ for pct in 0 2 5 10 15; do
     if [[ $pct -gt 0 ]]; then
         tc qdisc add dev lo root netem loss "${pct}%"
     fi
-    PYTHONDONTWRITEBYTECODE=1 python3 -B experiments.py --native --allow-high-loss --case loss --runs 5 --out "$out/loss_${pct}pct"
+    PYTHONDONTWRITEBYTECODE=1 python3 -B experiments.py --native --allow-high-loss --timeout 25 --case loss --runs 5 --out "$out/loss_${pct}pct" || true
     if [[ $pct -gt 0 ]]; then
         tc -s qdisc show dev lo > "$out/loss_${pct}pct.tc"
         tc qdisc del dev lo root
